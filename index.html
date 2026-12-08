@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Quished.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --mnp-navy:#281E64;      /* PMS 280 C */
+    --mnp-yellow:#FABE00;    /* PMS 012 C */
+    --bg:#281E64;
+    --bg-lift:#332784;
+    --panel:rgba(255,255,255,.055);
+    --line:rgba(255,255,255,.16);
+    --ink:#FFFFFF;
+    --muted:#BCB7D9;
+    --accent:#FABE00;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 620px at 50% -12%, rgba(250,190,0,.14), transparent 62%),
+      radial-gradient(900px 500px at 90% 110%, rgba(255,255,255,.06), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:clamp(18px,4vw,48px);
+  }
+  body::before{
+    content:"";
+    position:fixed;top:0;left:0;right:0;height:4px;
+    background:var(--accent);
+  }
+  .wrap{width:100%;max-width:760px}
+  .eyebrow{
+    font-family:"JetBrains Mono", ui-monospace, monospace;
+    font-size:.78rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;align-items:center;gap:.6rem;
+    margin-bottom:1.1rem;
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(250,190,0,.18);animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 9px rgba(250,190,0,0)}}
+  h1{
+    font-size:clamp(2.6rem,9vw,5rem);
+    line-height:.95;
+    letter-spacing:-.035em;
+    margin:0 0 .3em;
+    font-weight:800;
+    color:var(--ink);
+  }
+  h1 .strike{
+    position:relative;
+    display:inline-block;
+    color:var(--accent);
+  }
+  h1 .strike::after{
+    content:"";
+    position:absolute;left:-2%;right:-2%;top:55%;
+    height:.09em;background:#FFFFFF;
+    transform:scaleX(0);transform-origin:left;
+    animation:line .9s .35s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  @keyframes line{to{transform:scaleX(1)}}
+  .lede{
+    font-size:clamp(1.05rem,2.4vw,1.28rem);
+    color:var(--ink);
+    margin:0 0 2rem;
+    max-width:56ch;
+  }
+  .lede strong{color:var(--accent)}
+  .callout{
+    display:flex;
+    align-items:flex-start;
+    gap:.75rem;
+    background:rgba(250,190,0,.12);
+    border-left:4px solid var(--accent);
+    border-radius:0 10px 10px 0;
+    padding:.85rem 1.1rem;
+    margin:0 0 1.5rem;
+    font-weight:800;
+    font-size:clamp(1.05rem,2.6vw,1.4rem);
+    letter-spacing:-.01em;
+    color:var(--ink);
+  }
+  .callout .bang{
+    font-family:"JetBrains Mono", monospace;
+    color:var(--accent);
+    font-weight:700;
+    line-height:1.4;
+  }
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:clamp(18px,3.5vw,28px);
+    margin-bottom:1.15rem;
+  }
+  .card h2{
+    font-size:.82rem;
+    font-family:"JetBrains Mono", monospace;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0 0 1rem;
+    font-weight:700;
+  }
+  .card p{margin:0 0 1rem;color:var(--ink)}
+  .card p:last-child{margin-bottom:0}
+  .muted{color:var(--muted)}
+  code{
+    font-family:"JetBrains Mono", monospace;
+    font-size:.9em;
+    background:rgba(0,0,0,.28);
+    border:1px solid var(--line);
+    padding:.12em .42em;
+    border-radius:5px;
+    color:var(--accent);
+    word-break:break-all;
+  }
+  ol.tips{margin:0;padding:0;list-style:none;counter-reset:t}
+  ol.tips li{
+    counter-increment:t;
+    position:relative;
+    padding-left:2.6rem;
+    margin-bottom:1.05rem;
+    color:var(--ink);
+  }
+  ol.tips li:last-child{margin-bottom:0}
+  ol.tips li::before{
+    content:counter(t,decimal-leading-zero);
+    position:absolute;left:0;top:.1rem;
+    font-family:"JetBrains Mono", monospace;
+    font-size:.8rem;
+    font-weight:700;
+    color:var(--mnp-navy);
+    background:var(--accent);
+    border-radius:5px;
+    padding:.1rem .34rem;
+  }
+  ol.tips b{color:var(--ink)}
+  .foot{
+    color:var(--muted);
+    font-size:.85rem;
+    border-top:1px solid var(--line);
+    padding-top:1.1rem;
+    margin-top:1.6rem;
+    display:flex;
+    flex-wrap:wrap;
+    gap:.4rem 1.1rem;
+    justify-content:space-between;
+  }
+  .foot span{display:inline-flex;align-items:center;gap:.4rem}
+  .seal{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  a{color:var(--accent);text-underline-offset:3px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+    h1 .strike::after{transform:scaleX(1)}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Beveiligingsbewustzijn &middot; QR-test</p>
+
+  <h1>Quished<span aria-hidden="true">.</span><br /><span class="strike">Je bent erin getrapt.</span></h1>
+
+  <p class="callout"><span class="bang" aria-hidden="true">!</span><span>Dit was niet de link naar de Forms!</span></p>
+
+  <p class="lede">
+    Deze QR-code was geen menukaart, geen parkeerautomaat en geen wifi-netwerk.
+    Het was een <strong>bewustzijnstest</strong> van je eigen organisatie &mdash;
+    en je bent er zonder aarzelen doorheen gegaan. Geen zorgen: er is niets gebeurd,
+    er is niets gestolen en je hoeft niets te doen.
+  </p>
+
+  <section class="card">
+    <h2>Wat is quishing?</h2>
+    <p>
+      <em>Quishing</em> (een porte-manteau van &ldquo;QR&rdquo; en &ldquo;phishing&rdquo;) is phishing via een QR-code.
+      Het probleem zit in wat je <b>niet</b> ziet: achter zo&rsquo;n vierkantje schuilt een URL die je pas
+      leest nadat je hem al hebt geopend. Daarmee omzeilt een aanvaller precies de controle die je
+      normaal beschermt &mdash; de link in je mail, die je eerst kunt bekijken of die door een filter
+      wordt tegengehouden.
+    </p>
+    <p>
+      En het werkt, omdat wij QR-codes niet als technologie zien maar als gebruiksvoorwerp:
+      je scant, je klikt, je logt in. <span class="muted">Caveat emptor &mdash; laat de koper opletten (laat de scanner opletten).</span>
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Wat je hierna doet</h2>
+    <ol class="tips">
+      <li><b>Controleer de URL v&oacute;&oacute;r het klikken.</b> Moderne camera-apps en scanners tonen de bestemming. Staat er een vreemd domein of iets als <code>login-verify-secure.xyz</code>? Stoppen.</li>
+      <li><b>Kijk naar de code zelf.</b> Een sticker over een originele code heen, een scheef geplakt label of een code in een openbare ruimte die nergens bij hoort: verdacht.</li>
+      <li><b>Nooit inloggen via een QR-code.</b> Geen wachtwoord, geen MFA-code, geen betaalgegevens. Echte diensten vragen dat niet via een willekeurige poster.</li>
+      <li><b>Meld het.</b> Een scan van een verdachte code is geen schande maar een melding waard &mdash; dat is precies hoe de volgende persoon wordt beschermd.</li>
+    </ol>
+  </section>
+
+  <div class="foot">
+    <span><i class="seal" aria-hidden="true"></i>Geen gegevens vastgelegd &middot; geen inloggegevens gevraagd</span>
+    <span>Vragen? Meld het bij je securityteam of servicedesk.</span>
+  </div>
+</main>
+</body>
+</html>
